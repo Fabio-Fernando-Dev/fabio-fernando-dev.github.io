@@ -26,6 +26,7 @@ const ogImage = new URL(image ?? `/og-${lang}.png`, Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={url(lang)} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
@@ -42,7 +43,7 @@ const ogImage = new URL(image ?? `/og-${lang}.png`, Astro.site).href;
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href={`/${lang}/`}>{site.name}</a>
+      <a class="brand" href={`/${lang}/`}><img src="/logo.svg" alt="" width="36" height="28" />{site.name}</a>
       <nav class="sections">
         {Object.entries(t.nav).map(([id, label]) => <a href={`/${lang}/#${id}`}>{label}</a>)}
       </nav>

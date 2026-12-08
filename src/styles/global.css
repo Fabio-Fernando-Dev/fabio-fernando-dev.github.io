@@ -39,7 +39,10 @@ main, .topbar, .footer { width: min(100% - 2.5rem, var(--max)); margin-inline: a
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(8px);
 }
-.brand { font-weight: 700; color: var(--text); }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand img { height: 28px; width: auto; transition: transform 0.2s; }
+.brand:hover img { transform: scale(1.08); }
 .sections { display: flex; gap: 1.2rem; margin-left: auto; }
 .sections a { color: var(--muted); font-size: 0.95rem; }
 .sections a:hover { color: var(--text); text-decoration: none; }
