@@ -9,7 +9,7 @@ export const site = {
 
   contact: [
     { label: 'E-mail', url: 'mailto:fabioschipiura@gmail.com' },
-    { label: 'GitHub', url: 'https://github.com/1RobotChicken' },
+    { label: 'GitHub', url: 'https://github.com/Fabio-Fernando-Dev' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/fabio-schipiura-ba9048455/' },
     { label: 'itch.io', url: 'https://1robotchicken.itch.io/' },
     { label: 'WhatsApp', url: 'https://wa.me/5541985356555' }, 

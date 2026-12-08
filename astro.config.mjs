@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://1robotchicken.github.io',
+  site: 'https://fabio-fernando-dev.github.io',
   i18n: {
     locales: ['pt', 'en', 'es'],
     defaultLocale: 'pt',
