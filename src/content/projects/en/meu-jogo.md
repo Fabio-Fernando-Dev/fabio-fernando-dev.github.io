@@ -8,7 +8,6 @@ links:
   - { label: "Code", url: "https://github.com/TODO/meu-jogo" }
 # youtube: dQw4w9WgXcQ   # ID do vídeo não listado; com ele, o vídeo substitui a capa na página do projeto
 # gallery: [../../../assets/projects/meu-jogo-1.png]
-featured: true
 ---
 
 ## The project

@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+import type { Project } from '../projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  size?: 'small' | 'medium' | 'large'; // só na página inicial
+  showType?: boolean;
+}
+const { project: p, lang, size, showType } = Astro.props;
+const t = ui[lang];
+const href = `/${lang}/projects/${p.slug}/`;
+---
+
+<article class:list={['card project', size && `size-${size}`]} data-type={p.data.type}>
+  <a class="project-cover" href={href} tabindex="-1" aria-hidden="true">
+    <Image src={p.data.cover} alt="" widths={[480, 960]} sizes={size === 'large' ? '(min-width: 720px) 600px, 100vw' : '(min-width: 720px) 400px, 100vw'} />
+  </a>
+  <div class="project-body">
+    <div class="badges">
+      {p.data.draft && <span class="badge draft">draft</span>}
+      {showType && <span class="badge">{t.types[p.data.type]}</span>}
+      {/* a nota só existe no "npm run dev": nunca vai para o site publicado */}
+      {import.meta.env.DEV && p.data.rating !== undefined && <span class="badge rating" title="nota (só no dev)">★ {p.data.rating}</span>}
+    </div>
+    <h3><a href={href}>{p.data.title}</a></h3>
+    <p>{p.data.summary}</p>
+    <ul class="tags">{p.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="links">
+      <a href={href}>{t.details} →</a>
+      {p.data.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+    </div>
+  </div>
+</article>

@@ -14,8 +14,15 @@ const projects = defineCollection({
       links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       youtube: z.string().optional(), // só o ID do vídeo (o que vem depois de "v=")
       gallery: z.array(image()).default([]),
-      featured: z.boolean().default(false),
-      order: z.number().default(0), // menor aparece primeiro
+      // Campos abaixo valem para todos os idiomas: são lidos SÓ do arquivo em pt/.
+      type: z.enum(['web', 'game', 'mobile', 'tool', 'other']).default('other'), // nomes em src/i18n/ui.ts
+      // Destaque na página inicial e tamanho do card: small | medium | large (true = medium)
+      featured: z
+        .union([z.boolean(), z.enum(['small', 'medium', 'large'])])
+        .default(false)
+        .transform((v) => (v === true ? 'medium' : v || null)),
+      order: z.number().default(0), // ordem dos destaques na página inicial (menor primeiro)
+      rating: z.number().min(0).max(10).optional(), // sua nota: ordena a página de projetos, só aparece no "npm run dev"
       draft: z.boolean().default(false), // rascunho: aparece no "npm run dev", some no site publicado
     }),
 });

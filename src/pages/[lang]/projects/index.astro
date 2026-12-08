@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { langs, ui, type Lang } from '../../../i18n/ui';
+import { getProjects, byRating, projectTypes } from '../../../projects';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const projects = byRating(await getProjects(lang));
+// Um grupo por tipo, na ordem de projectTypes; tipos sem projeto não aparecem.
+const groups = projectTypes.map((type) => ({ type, items: projects.filter((p) => p.data.type === type) })).filter((g) => g.items.length);
+---
+
+<Base lang={lang} path="projects/" title={t.allProjects}>
+  <section class="all-projects">
+    <a href={`/${lang}/`}>{t.home}</a>
+    <h1>{t.allProjects}</h1>
+    <p class="summary">{t.allProjectsIntro}</p>
+
+    <div class="toolbar">
+      <div class="filters" role="group">
+        <button type="button" data-filter="all" aria-pressed="true">{t.filterAll} <span>{projects.length}</span></button>
+        {groups.map((g) => (
+          <button type="button" data-filter={g.type} aria-pressed="false">{t.types[g.type]} <span>{g.items.length}</span></button>
+        ))}
+      </div>
+      <div class="view-toggle" role="group" aria-label={t.view}>
+        <button type="button" data-view="cards" aria-pressed="true">▦ {t.viewCards}</button>
+        <button type="button" data-view="list" aria-pressed="false">☰ {t.viewList}</button>
+      </div>
+    </div>
+
+    <div class="project-groups" data-view="cards">
+      {groups.map((g) => (
+        <div class="project-group" data-group={g.type}>
+          <h2>{t.types[g.type]}</h2>
+          <div class="projects">
+            {g.items.map((p) => <ProjectCard project={p} lang={lang} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('.project-groups')!;
+  const viewButtons = document.querySelectorAll<HTMLButtonElement>('[data-view]:is(button)');
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+
+  function setView(view: string) {
+    wrap.dataset.view = view;
+    viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    localStorage.setItem('projectsView', view);
+  }
+  setView(localStorage.getItem('projectsView') ?? 'cards');
+  viewButtons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view!)));
+
+  filterButtons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      filterButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      wrap.querySelectorAll<HTMLElement>('.project-group').forEach((g) => (g.hidden = f !== 'all' && g.dataset.group !== f));
+    }),
+  );
+</script>

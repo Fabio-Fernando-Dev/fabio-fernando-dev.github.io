@@ -24,7 +24,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
 
 <Base lang={lang} path={`projects/${project.slug}/`} title={data.title} description={data.summary} image={og.src}>
   <article class="project-page">
-    <a href={`/${lang}/#projects`}>{t.back}</a>
+    <a href={`/${lang}/projects/`}>{t.back}</a>
     <h1>{data.title}</h1>
     <p class="summary">{data.summary}</p>
     <ul class="tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>

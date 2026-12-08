@@ -1,15 +1,15 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { langs, ui, type Lang } from '../../i18n/ui';
 import { site, githubUrl } from '../../site.config';
-import { getProjects } from '../../projects';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects, featuredProjects } from '../../projects';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const projects = await getProjects(lang);
+const projects = featuredProjects(await getProjects(lang));
 ---
 
 <Base lang={lang}>
@@ -52,26 +52,10 @@ const projects = await getProjects(lang);
 
   <section id="projects">
     <h2>{t.nav.projects}</h2>
-    <div class="projects">
-      {projects.map((p) => (
-        <article class:list={['card project', { featured: p.data.featured }]}>
-          <a href={`/${lang}/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
-            <Image src={p.data.cover} alt="" widths={[480, 960]} sizes="(min-width: 720px) 600px, 100vw" />
-          </a>
-          <div class="project-body">
-            {p.data.draft && <span class="badge draft">draft</span>}
-            {p.data.featured && <span class="badge">{t.featured}</span>}
-            <h3><a href={`/${lang}/projects/${p.slug}/`}>{p.data.title}</a></h3>
-            <p>{p.data.summary}</p>
-            <ul class="tags">{p.data.tags.map((tag) => <li>{tag}</li>)}</ul>
-            <div class="links">
-              <a href={`/${lang}/projects/${p.slug}/`}>{t.details} →</a>
-              {p.data.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
-            </div>
-          </div>
-        </article>
-      ))}
+    <div class="projects featured-grid">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} size={p.data.featured!} showType />)}
     </div>
+    <p class="see-all"><a class="btn" href={`/${lang}/projects/`}>{t.seeAll} →</a></p>
   </section>
 
   <section id="contact">

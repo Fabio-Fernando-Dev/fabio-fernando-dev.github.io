@@ -5,8 +5,8 @@ export const langs = Object.keys(languages) as Lang[];
 // Você escreve o português; en/es são traduções para revisar.
 const pt = {
   role: 'Desenvolvedor Full-stack (Laravel + Vue) & Game Dev (Unity)',
-  tagline: 'TODO: uma frase sobre o que você constrói.',
-  about: 'TODO: um parágrafo sobre você: o que faz, o que te move, o que está estudando agora.',
+  tagline: 'Transformo ideias em aplicações, ferramentas e experiências interativas.',
+  about: 'Sou desenvolvedor de software com interesse em criar soluções que unam tecnologia, criatividade e funcionalidade. Trabalho principalmente com desenvolvimento web full-stack, utilizando PHP, Laravel, Vue e TypeScript, e também exploro o desenvolvimento de jogos com Unity e C#. Gosto de entender os problemas por trás de cada projeto, experimentar diferentes abordagens e construir soluções completas, da concepção à implementação. Estou sempre estudando novas tecnologias e aprimorando minhas habilidades por meio de projetos próprios e desafios práticos.',
   description: 'Portfólio de desenvolvimento full-stack e jogos.',
   contactText: 'Quer conversar sobre uma vaga ou um projeto? Me chame por aqui:',
   nav: { about: 'Sobre', skills: 'Habilidades', projects: 'Projetos', contact: 'Contato' },
@@ -20,12 +20,21 @@ const pt = {
   gallery: 'Imagens',
   theme: 'Alternar tema claro/escuro',
   language: 'Idioma',
+  home: '← Início',
+  allProjects: 'Todos os projetos',
+  allProjectsIntro: 'Tudo o que já construí, separado por tipo.',
+  seeAll: 'Ver todos os projetos',
+  filterAll: 'Todos',
+  viewCards: 'Cards',
+  viewList: 'Lista',
+  view: 'Visualização',
+  types: { web: 'Web', game: 'Jogos', mobile: 'Mobile', tool: 'Ferramentas', other: 'Outros' } as Record<string, string>,
 };
 
 const en: typeof pt = {
   role: 'Full-stack Developer (Laravel + Vue) & Game Dev (Unity)',
-  tagline: 'TODO: one sentence about what you build.',
-  about: 'TODO: a paragraph about you: what you do, what drives you, what you are learning now.',
+  tagline: 'Turning ideas into applications, tools, and interactive experiences.',
+  about: 'I am a software developer interested in building solutions that combine technology, creativity, and functionality. I mainly work with full-stack web development using PHP, Laravel, Vue, and TypeScript, while also exploring game development with Unity and C#. I enjoy understanding the problems behind each project, experimenting with different approaches, and building complete solutions from concept to implementation. I am constantly learning new technologies and improving my skills through personal projects and practical challenges.',
   description: 'Full-stack and game development portfolio.',
   contactText: 'Want to talk about a role or a project? Reach me here:',
   nav: { about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact' },
@@ -39,12 +48,21 @@ const en: typeof pt = {
   gallery: 'Images',
   theme: 'Toggle light/dark theme',
   language: 'Language',
+  home: '← Home',
+  allProjects: 'All projects',
+  allProjectsIntro: 'Everything I have built, grouped by type.',
+  seeAll: 'See all projects',
+  filterAll: 'All',
+  viewCards: 'Cards',
+  viewList: 'List',
+  view: 'View',
+  types: { web: 'Web', game: 'Games', mobile: 'Mobile', tool: 'Tools', other: 'Other' },
 };
 
 const es: typeof pt = {
   role: 'Desarrollador Full-stack (Laravel + Vue) y Game Dev (Unity)',
-  tagline: 'TODO: una frase sobre lo que construyes.',
-  about: 'TODO: un párrafo sobre ti: qué haces, qué te motiva, qué estás aprendiendo ahora.',
+  tagline: 'Transformo ideas en aplicaciones, herramientas y experiencias interactivas.',
+  about: 'Soy desarrollador de software y me interesa crear soluciones que combinen tecnología, creatividad y funcionalidad. Trabajo principalmente con desarrollo web full-stack utilizando PHP, Laravel, Vue y TypeScript, y también exploro el desarrollo de videojuegos con Unity y C#. Me gusta comprender los problemas detrás de cada proyecto, experimentar con diferentes enfoques y construir soluciones completas, desde la concepción hasta la implementación. Siempre estoy aprendiendo nuevas tecnologías y perfeccionando mis habilidades mediante proyectos personales y desafíos prácticos.',
   description: 'Portafolio de desarrollo full-stack y videojuegos.',
   contactText: '¿Quieres hablar sobre un puesto o un proyecto? Escríbeme aquí:',
   nav: { about: 'Sobre mí', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
@@ -58,6 +76,15 @@ const es: typeof pt = {
   gallery: 'Imágenes',
   theme: 'Cambiar tema claro/oscuro',
   language: 'Idioma',
+  home: '← Inicio',
+  allProjects: 'Todos los proyectos',
+  allProjectsIntro: 'Todo lo que he construido, agrupado por tipo.',
+  seeAll: 'Ver todos los proyectos',
+  filterAll: 'Todos',
+  viewCards: 'Tarjetas',
+  viewList: 'Lista',
+  view: 'Vista',
+  types: { web: 'Web', game: 'Juegos', mobile: 'Móvil', tool: 'Herramientas', other: 'Otros' },
 };
 
 export const ui = { pt, en, es };

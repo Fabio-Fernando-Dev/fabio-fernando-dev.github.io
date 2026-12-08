@@ -2,7 +2,7 @@
 // Textos que mudam por idioma (frase, "sobre"...) ficam em src/i18n/ui.ts.
 
 export const site = {
-  name: 'TODO Seu Nome',
+  name: 'Fabio Fernando',
   photo: null as string | null, // ex.: '/foto.jpg' (coloque o arquivo em public/)
 
   contact: [
