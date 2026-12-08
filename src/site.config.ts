@@ -1,3 +1,5 @@
+import type { Lang } from './i18n/ui';
+
 // Seus dados. Troque tudo que tem TODO.
 // Textos que mudam por idioma (frase, "sobre"...) ficam em src/i18n/ui.ts.
 
@@ -13,13 +15,14 @@ export const site = {
     { label: 'WhatsApp', url: 'https://wa.me/5541985356555' }, 
   ],
 
+  // [nome, ícone]. Nome que muda por idioma: { pt, en, es }.
   // Ícones: slug de https://simpleicons.org (ex.: "react"), ou um SVG seu em public/icons/ (ex.: "/icons/x.svg"). Sem ícone: ''.
   skills: {
-    languages: [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['PHP', 'php'], ['C#', 'dotnet'], ['Python', 'python']],
-    web: [['Laravel', 'laravel'], ['Vue', 'vuedotjs'], ['React', 'react'], ['Inertia', 'inertia'], ['Tailwind', 'tailwindcss']],
-    gamedev: [['Unity', 'unity'], ['Blender', 'blender'], ['FMOD', 'fmod'], ['Photoshop', '/icons/photoshop.svg'], ['Illustrator', '/icons/illustrator.svg']],
-    tools: [['Git', 'git'], ['Docker', 'docker'], ['Linux', 'linux'], ['MySQL', 'mysql'], ['SQLite', 'sqlite']],
-  } as Record<string, [string, string][]>,
+    languages: [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['PHP', 'php'], ['C#', 'dotnet']],
+    web: [['Laravel', 'laravel'], ['Vue', 'vuedotjs'], ['React', 'react'], ['Tailwind', 'tailwindcss']],
+    gamedev: [['Unity', 'unity'], ['Blender', 'blender'], ['FMOD', 'fmod'], [{ pt: 'Pacote Adobe', en: 'Adobe Suite', es: 'Paquete Adobe' }, '/icons/adobe.svg']],
+    tools: [['Git', 'git'], ['Docker', 'docker'], ['Linux', 'linux'], ['MySQL', 'mysql']],
+  } as Record<string, [string | Record<Lang, string>, string][]>,
 };
 
 export const githubUrl = site.contact.find((c) => c.label === 'GitHub')!.url;

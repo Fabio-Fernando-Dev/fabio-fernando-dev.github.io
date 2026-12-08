@@ -41,7 +41,7 @@ const projects = featuredProjects(await getProjects(lang));
             {items.map(([name, icon]) => (
               <li>
                 <span class="skill-icon" style={icon ? `--icon: url(${icon.startsWith('/') ? icon : `https://cdn.simpleicons.org/${icon}`})` : 'visibility: hidden'} aria-hidden="true" />
-                {name}
+                {typeof name === 'string' ? name : name[lang]}
               </li>
             ))}
           </ul>
