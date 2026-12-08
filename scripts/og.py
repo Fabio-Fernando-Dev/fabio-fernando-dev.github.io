@@ -18,6 +18,8 @@ for lang, role in zip(["pt", "en", "es"], roles):
     d.rectangle([0, 0, 1200, 10], fill="#2dd4cf")
     d.text((90, 210), "</>", font=ImageFont.truetype(mono, 44), fill="#2dd4cf")
     d.text((90, 280), name, font=ImageFont.truetype(font, 84), fill="#e3ebf0")
-    d.text((90, 400), role, font=ImageFont.truetype(mono, 40), fill="#8d9ba5")
+    # quebra "Full-stack (...) & Game Dev (...)" em duas linhas
+    lines = re.sub(r" (&|y) ", r" \1\n", role, count=1)
+    d.multiline_text((90, 400), lines, font=ImageFont.truetype(mono, 40), fill="#8d9ba5", spacing=14)
     img.save(root / f"public/og-{lang}.png")
     print(f"public/og-{lang}.png")

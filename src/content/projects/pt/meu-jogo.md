@@ -2,7 +2,7 @@
 title: "TODO Meu Jogo"
 summary: "TODO: uma ou duas frases sobre o jogo e o que ele tem de interessante."
 cover: ../../../assets/projects/meu-jogo.png
-tags: [Godot, GDScript]
+tags: [Unity, C#]
 links:
   - { label: "Jogar no itch.io", url: "https://TODO.itch.io/meu-jogo" }
   - { label: "Código", url: "https://github.com/TODO/meu-jogo" }

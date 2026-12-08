@@ -13,12 +13,12 @@ export const site = {
     { label: 'WhatsApp', url: 'https://wa.me/5541985356555' }, 
   ],
 
-  // Ícones: slug de https://simpleicons.org (ex.: "react", "godotengine"). Sem ícone: deixe ''.
+  // Ícones: slug de https://simpleicons.org (ex.: "react"), ou um SVG seu em public/icons/ (ex.: "/icons/x.svg"). Sem ícone: ''.
   skills: {
-    frontend: [['TypeScript', 'typescript'], ['React', 'react'], ['HTML/CSS', 'html5']],
-    backend: [['Node.js', 'nodedotjs'], ['PostgreSQL', 'postgresql']],
-    gamedev: [['Godot', 'godotengine'], ['Unity', 'unity'], ['C#', '']],
-    tools: [['Git', 'git'], ['Docker', 'docker'], ['Linux', 'linux']],
+    languages: [['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['PHP', 'php'], ['C#', 'dotnet'], ['Python', 'python']],
+    web: [['Laravel', 'laravel'], ['Vue', 'vuedotjs'], ['React', 'react'], ['Inertia', 'inertia'], ['Tailwind', 'tailwindcss']],
+    gamedev: [['Unity', 'unity'], ['Blender', 'blender'], ['FMOD', 'fmod'], ['Photoshop', '/icons/photoshop.svg'], ['Illustrator', '/icons/illustrator.svg']],
+    tools: [['Git', 'git'], ['Docker', 'docker'], ['Linux', 'linux'], ['MySQL', 'mysql'], ['SQLite', 'sqlite']],
   } as Record<string, [string, string][]>,
 };
 

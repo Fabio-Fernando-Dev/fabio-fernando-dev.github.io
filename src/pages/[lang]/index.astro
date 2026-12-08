@@ -40,7 +40,7 @@ const projects = await getProjects(lang);
           <ul>
             {items.map(([name, icon]) => (
               <li>
-                {icon && <span class="skill-icon" style={`--icon: url(https://cdn.simpleicons.org/${icon})`} aria-hidden="true" />}
+                <span class="skill-icon" style={icon ? `--icon: url(${icon.startsWith('/') ? icon : `https://cdn.simpleicons.org/${icon}`})` : 'visibility: hidden'} aria-hidden="true" />
                 {name}
               </li>
             ))}
