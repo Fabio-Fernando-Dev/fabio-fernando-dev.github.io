@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://example.com', // TODO: seu domínio (ou https://SEU-USUARIO.github.io) quando publicar
+  site: 'https://1robotchicken.github.io',
   i18n: {
     locales: ['pt', 'en', 'es'],
     defaultLocale: 'pt',

@@ -1,6 +1,6 @@
 import type { Lang } from './i18n/ui';
 
-// Seus dados. Troque tudo que tem TODO.
+// Seus dados.
 // Textos que mudam por idioma (frase, "sobre"...) ficam em src/i18n/ui.ts.
 
 export const site = {
@@ -8,10 +8,10 @@ export const site = {
   photo: null as string | null, // ex.: '/foto.jpg' (coloque o arquivo em public/)
 
   contact: [
-    { label: 'E-mail', url: 'mailto:TODO@email.com' },
-    { label: 'GitHub', url: 'https://github.com/TODO' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/TODO' },
-    { label: 'itch.io', url: 'https://TODO.itch.io' },
+    { label: 'E-mail', url: 'mailto:fabioschipiura@gmail.com' },
+    { label: 'GitHub', url: 'https://github.com/1RobotChicken' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/fabio-schipiura-ba9048455/' },
+    { label: 'itch.io', url: 'https://1robotchicken.itch.io/' },
     { label: 'WhatsApp', url: 'https://wa.me/5541985356555' }, 
   ],
 
