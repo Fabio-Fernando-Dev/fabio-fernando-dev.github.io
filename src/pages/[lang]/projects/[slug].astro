@@ -35,7 +35,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
     {data.youtube ? (
       <YouTube id={data.youtube} title={data.title} label={t.playVideo} />
     ) : (
-      <Image class="cover" src={data.cover} alt={data.title} widths={[800, 1600]} sizes="(min-width: 820px) 820px, 100vw" />
+      <Image class="cover" src={data.cover} alt={data.title} widths={[800, 1600]} sizes="(min-width: 1080px) 1080px, 100vw" />
     )}
 
     <div class="prose"><Content /></div>
@@ -44,7 +44,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
       <>
         <h2>{t.gallery}</h2>
         <div class="gallery">
-          {data.gallery.map((img) => <Image src={img} alt="" widths={[480, 960]} sizes="(min-width: 820px) 400px, 100vw" />)}
+          {data.gallery.map((img) => <Image src={img} alt="" widths={[480, 960]} sizes="(min-width: 1080px) 400px, 100vw" />)}
         </div>
       </>
     )}
