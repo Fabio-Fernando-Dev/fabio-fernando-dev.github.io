@@ -5,8 +5,8 @@ cover: ../../../assets/projects/meu-controle.png
 tags: [Laravel, Vue.js, TypeScript, MySQL, Finanças Pessoais]
 links: []
 type: web
-featured: false
-order: 20
+featured: small
+order: 4
 draft: true
 ---
 

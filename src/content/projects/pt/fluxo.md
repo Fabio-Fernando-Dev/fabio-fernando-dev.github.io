@@ -5,8 +5,8 @@ cover: ../../../assets/projects/fluxo.png
 tags: [Vue.js, TypeScript, Laravel, Kanban, Produtividade]
 links: []
 type: web
-featured: false
-order: 10
+featured: small
+order: 3
 draft: true
 ---
 

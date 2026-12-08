@@ -5,8 +5,8 @@ cover: ../../../assets/projects/indiekit.png
 tags: [Unity, C#, Game Development, Ferramentas, Sistemas Modulares]
 links: []
 type: tool
-featured: false
-order: 30
+featured: small
+order: 5
 draft: true
 ---
 
