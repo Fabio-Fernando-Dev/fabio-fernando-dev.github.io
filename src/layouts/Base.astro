@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { languages, langs, ui, type Lang } from '../i18n/ui';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  path?: string; // caminho sem o idioma, ex.: "projects/meu-jogo/"
+  title?: string;
+  description?: string;
+  image?: string; // caminho da imagem de prévia (Open Graph)
+}
+const { lang, path = '', title, description, image } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${t.role}`;
+const desc = description ?? t.description;
+const url = (l: Lang) => new URL(`/${l}/${path}`, Astro.site).href;
+const ogImage = new URL(image ?? `/og-${lang}.png`, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(lang)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={url(lang)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={`/${lang}/`}>{site.name}</a>
+      <nav class="sections">
+        {Object.entries(t.nav).map(([id, label]) => <a href={`/${lang}/#${id}`}>{label}</a>)}
+      </nav>
+      <div class="controls">
+        <nav class="langs" aria-label={t.language}>
+          {langs.map((l) => (
+            <a href={`/${l}/${path}`} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined} title={languages[l]}>
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </nav>
+        <button class="theme-toggle" type="button" aria-label={t.theme} title={t.theme}>
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">© {new Date().getFullYear()} {site.name}</footer>
+
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
+      );
+      document.querySelector('.theme-toggle')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>

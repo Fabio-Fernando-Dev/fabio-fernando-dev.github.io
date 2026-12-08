@@ -1,0 +1,27 @@
+---
+import { languages, langs } from '../i18n/ui';
+import { site } from '../site.config';
+---
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, Astro.site).href} />)}
+    <script is:inline define:vars={{ langs }}>
+      // escolha salva no seletor > idioma do navegador > inglês
+      const saved = localStorage.getItem('lang');
+      const browser = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+      const pick = langs.includes(saved) ? saved : browser.find((l) => langs.includes(l)) || 'en';
+      location.replace(`/${pick}/`);
+    </script>
+  </head>
+  <body>
+    <noscript>
+      {langs.map((l) => <p><a href={`/${l}/`}>{languages[l]}</a></p>)}
+    </noscript>
+  </body>
+</html>

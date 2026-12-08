@@ -1,0 +1,52 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import YouTube from '../../../components/YouTube.astro';
+import { langs, ui, type Lang } from '../../../i18n/ui';
+import { getProjects } from '../../../projects';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    for (const project of await getProjects(lang)) paths.push({ params: { lang, slug: project.slug }, props: { project } });
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const og = await getImage({ src: data.cover, width: 1200, height: 630, format: 'png' });
+---
+
+<Base lang={lang} path={`projects/${project.slug}/`} title={data.title} description={data.summary} image={og.src}>
+  <article class="project-page">
+    <a href={`/${lang}/#projects`}>{t.back}</a>
+    <h1>{data.title}</h1>
+    <p class="summary">{data.summary}</p>
+    <ul class="tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="links" style="margin-top:1rem">
+      {data.links.map((l) => <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+    </div>
+
+    {data.youtube ? (
+      <YouTube id={data.youtube} title={data.title} label={t.playVideo} />
+    ) : (
+      <Image class="cover" src={data.cover} alt={data.title} widths={[800, 1600]} sizes="(min-width: 820px) 820px, 100vw" />
+    )}
+
+    <div class="prose"><Content /></div>
+
+    {data.gallery.length > 0 && (
+      <>
+        <h2>{t.gallery}</h2>
+        <div class="gallery">
+          {data.gallery.map((img) => <Image src={img} alt="" widths={[480, 960]} sizes="(min-width: 820px) 400px, 100vw" />)}
+        </div>
+      </>
+    )}
+  </article>
+</Base>

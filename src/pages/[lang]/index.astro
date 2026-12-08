@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { langs, ui, type Lang } from '../../i18n/ui';
+import { site, githubUrl } from '../../site.config';
+import { getProjects } from '../../projects';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const projects = await getProjects(lang);
+---
+
+<Base lang={lang}>
+  <section class="hero">
+    <p class="role">{t.role}</p>
+    <h1>{site.name}</h1>
+    <p class="tagline">{t.tagline}</p>
+    <div class="buttons">
+      <a class="btn primary" href={githubUrl} target="_blank" rel="noopener">{t.ctaGithub}</a>
+      <a class="btn" href="#contact">{t.ctaContact}</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>{t.nav.about}</h2>
+    <div class="about">
+      {site.photo && <img src={site.photo} alt={site.name} width="160" height="160" />}
+      <p>{t.about}</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>{t.nav.skills}</h2>
+    <div class="skill-groups">
+      {Object.entries(site.skills).map(([group, items]) => (
+        <div class="card skill-group">
+          <h3>{t.skillGroups[group] ?? group}</h3>
+          <ul>
+            {items.map(([name, icon]) => (
+              <li>
+                {icon && <span class="skill-icon" style={`--icon: url(https://cdn.simpleicons.org/${icon})`} aria-hidden="true" />}
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>{t.nav.projects}</h2>
+    <div class="projects">
+      {projects.map((p) => (
+        <article class:list={['card project', { featured: p.data.featured }]}>
+          <a href={`/${lang}/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
+            <Image src={p.data.cover} alt="" widths={[480, 960]} sizes="(min-width: 720px) 600px, 100vw" />
+          </a>
+          <div class="project-body">
+            {p.data.draft && <span class="badge draft">draft</span>}
+            {p.data.featured && <span class="badge">{t.featured}</span>}
+            <h3><a href={`/${lang}/projects/${p.slug}/`}>{p.data.title}</a></h3>
+            <p>{p.data.summary}</p>
+            <ul class="tags">{p.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+            <div class="links">
+              <a href={`/${lang}/projects/${p.slug}/`}>{t.details} →</a>
+              {p.data.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>{t.nav.contact}</h2>
+    <p>{t.contactText}</p>
+    <div class="contact-links">
+      {site.contact.map((c) => <a class="btn" href={c.url} target="_blank" rel="noopener">{c.label}</a>)}
+    </div>
+  </section>
+</Base>
