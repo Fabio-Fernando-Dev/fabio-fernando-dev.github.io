@@ -47,10 +47,3 @@ El MVP está terminado y funciona en local. Incluye:
 ## Resultado
 
 El MVP está completo y se puede recorrer de punta a punta en los tres idiomas, con pruebas en Pest que cubren permisos, invitaciones, desactivación de cuentas y ordenación. El análisis estático con Larastan y la comprobación de tipos con TypeScript se ejecutan junto a ellas. Las próximas fases ya están planificadas: tiempo real con Laravel Reverb, comentarios, etiquetas, checklists, papelera y deshacer (Ctrl+Z).
-
-## Lo que aprendí
-
-1. Escribir las decisiones antes del código, con el motivo de cada una, ahorra retrabajo y facilita volver al proyecto más tarde.
-2. Modelar los movimientos como intenciones, y no como estados, resuelve la concurrencia sin bloqueos complicados.
-3. Inertia + Vue da la experiencia de una SPA sin capa de API ni tokens.
-4. Probar los permisos como una tabla, y no caso por caso, deja claro qué puede hacer cada rol.

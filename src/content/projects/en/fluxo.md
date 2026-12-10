@@ -47,10 +47,3 @@ The MVP is finished and runs locally. It includes:
 ## Result
 
 The MVP is complete and usable end to end in all three languages, with Pest tests covering permissions, invites, account deactivation and ordering. Static analysis with Larastan and TypeScript type checking run alongside them. The next phases are already planned: real time with Laravel Reverb, comments, labels, checklists, a trash bin and undo (Ctrl+Z).
-
-## What I learned
-
-1. Writing decisions down before the code, with the reason for each one, saves rework and makes it easier to come back to the project later.
-2. Modeling moves as intents rather than states solves concurrency without complicated locking.
-3. Inertia + Vue gives an SPA experience without an API layer or tokens.
-4. Testing permissions as a table, rather than case by case, makes it clear what each role can do.
