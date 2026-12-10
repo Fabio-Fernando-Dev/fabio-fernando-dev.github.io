@@ -159,8 +159,6 @@ section > h2::before { content: '// '; color: var(--accent); font-family: ui-mon
 .project-page h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 1rem 0 0.5rem; }
 .project-page .summary { font-size: 1.15rem; color: var(--muted); }
 .project-page .cover, .video { border-radius: var(--radius); overflow: hidden; margin: 2rem 0; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.gallery img { border-radius: var(--radius); }
 
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }

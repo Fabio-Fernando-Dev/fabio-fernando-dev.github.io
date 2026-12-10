@@ -13,7 +13,11 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       youtube: z.string().optional(), // só o ID do vídeo (o que vem depois de "v=")
-      gallery: z.array(image()).default([]),
+      // Carrossel: só o caminho da imagem, ou { src, caption } para ter legenda
+      gallery: z
+        .array(z.union([image(), z.object({ src: image(), caption: z.string().optional() })]))
+        .default([])
+        .transform((list) => list.map((item) => ('width' in item ? { src: item, caption: undefined } : item))),
       // Campos abaixo valem para todos os idiomas: são lidos SÓ do arquivo em pt/.
       type: z.enum(['web', 'game', 'mobile', 'tool', 'other']).default('other'), // nomes em src/i18n/ui.ts
       // Destaque na página inicial e tamanho do card: small | medium | large (true = medium)

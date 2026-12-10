@@ -1,0 +1,109 @@
+---
+// Carrossel de imagens sem biblioteca: rolagem com snap (swipe nativo), setas, bolinhas e teclado.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  items: { src: ImageMetadata; caption?: string }[];
+  label: string;
+  prev: string;
+  next: string;
+  goTo: string;
+}
+const { items, label, prev, next, goTo } = Astro.props;
+---
+
+<section class="carousel" aria-roledescription="carousel" aria-label={label}>
+  <div class="track" tabindex="0">
+    {items.map((item, i) => (
+      <figure class="slide" aria-roledescription="slide" aria-label={`${i + 1} / ${items.length}`}>
+        <Image
+          src={item.src}
+          alt={item.caption ?? ''}
+          widths={[640, 1080, 1600, 2160]}
+          sizes="(min-width: 1080px) 1080px, 100vw"
+          loading={i === 0 ? 'eager' : 'lazy'}
+        />
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  {items.length > 1 && (
+    <div class="controls">
+      <button class="arrow" type="button" data-dir="-1" aria-label={prev}>‹</button>
+      <div class="dots">
+        {items.map((_, i) => (
+          <button type="button" data-index={i} aria-label={`${goTo} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} />
+        ))}
+      </div>
+      <button class="arrow" type="button" data-dir="1" aria-label={next}>›</button>
+    </div>
+  )}
+</section>
+
+<style>
+  .carousel { margin: 1rem 0 2rem; }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: none; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface);
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+  .slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  figcaption { padding: 0.8rem 1.1rem 1rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--border); }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.9rem; }
+  .arrow {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .arrow:hover { border-color: var(--accent); color: var(--accent); }
+  .dots { display: flex; gap: 0.5rem; }
+  .dots button {
+    width: 0.6rem; height: 0.6rem; padding: 0; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--border); transition: width 0.25s, background-color 0.25s;
+  }
+  .dots button[aria-current='true'] { width: 1.6rem; background: var(--accent); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.carousel').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const slides = [...track.children] as HTMLElement[];
+    const count = slides.length;
+    const left = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
+    // Slide mais perto da posição atual (a largura pode ser fracionária).
+    const position = () => {
+      let best = 0;
+      slides.forEach((_, i) => { if (Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft)) best = i; });
+      return best;
+    };
+    const mark = (i: number) =>
+      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    // Durante a rolagem animada, setas e bolinhas já usam o destino.
+    let target: number | null = null;
+    let timer = 0;
+    const current = () => target ?? position();
+    const go = (i: number) => {
+      target = (i + count) % count;
+      mark(target);
+      track.scrollTo({ left: left(target) });
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (target = null), 800);
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('.arrow').forEach((b) =>
+      b.addEventListener('click', () => go(current() + Number(b.dataset.dir))),
+    );
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.index))));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(current() + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    // Swipe ou rolagem manual: as bolinhas acompanham.
+    track.addEventListener('scroll', () => { if (target === null) mark(position()); }, { passive: true });
+  });
+</script>
