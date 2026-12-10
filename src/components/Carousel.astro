@@ -49,7 +49,8 @@ const { items, label, prev, next, goTo } = Astro.props;
   }
   .track::-webkit-scrollbar { display: none; }
   .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
-  .slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  /* contain: prints verticais (celular) aparecem inteiros, centralizados */
+  .slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg); }
   figcaption { padding: 0.8rem 1.1rem 1rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--border); }
   .controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.9rem; }
   .arrow {
