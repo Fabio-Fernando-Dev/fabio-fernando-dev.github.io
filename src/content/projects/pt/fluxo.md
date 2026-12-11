@@ -1,5 +1,5 @@
 ---
-title: "Fluxo — Planejador de Tarefas"
+title: "Fluxo"
 summary: "Planejador de tarefas em quadros, listas e cartões para equipes pequenas, com arrastar e soltar, papéis e permissões por quadro, acesso só por convite e três idiomas. Feito com Laravel, Vue e SQLite."
 cover: ../../../assets/projects/fluxo/quadro.png
 tags: [Laravel, Vue.js, TypeScript, Inertia, SQLite, Pest]
