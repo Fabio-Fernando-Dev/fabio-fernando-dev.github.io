@@ -1,5 +1,5 @@
 ---
-title: "Fluxo — Task Planner"
+title: "Fluxo"
 summary: "A board, list and card task planner for small teams, with drag and drop, per-board roles and permissions, invite-only access and three languages. Built with Laravel, Vue and SQLite."
 cover: ../../../assets/projects/fluxo/quadro.png
 tags: [Laravel, Vue.js, TypeScript, Inertia, SQLite, Pest]
