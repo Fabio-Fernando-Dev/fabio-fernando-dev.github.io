@@ -1,47 +1,58 @@
 ---
-title: "Meu Controle — Finance Manager"
-summary: "A personal finance tool for recording each purchase, expense and transaction individually. Organize your spending by store, date and category, track your history and understand where your money goes."
-cover: ../../../assets/projects/meu-controle.png
-tags: [Laravel, Vue.js, TypeScript, MySQL, Personal Finance]
-links: []
-draft: true
+title: "Meu Controle"
+summary: "Expense tracker for a two-person household: shared purchases and personal spending in one place, with receipts read from a photo, purchases logged by voice, and price and consumption analytics."
+cover: ../../../assets/projects/meu-controle/dashboard.png
+gallery:
+  - src: ../../../assets/projects/meu-controle/dashboard.png
+    caption: "The dashboard opens with the balance between the two people and a settle-up line: how much one has to send the other to even things out."
+  - src: ../../../assets/projects/meu-controle/compra.png
+    caption: "Each item in a purchase is Split (50/50) or belongs to one person. On a mixed purchase, the other person only sees the household items."
+  - src: ../../../assets/projects/meu-controle/envio.png
+    caption: "Receipt photo or audio: the system reads the NFC-e QR code, queries the tax authority's page and, if that fails, sends it to Claude to structure the purchase."
+  - src: ../../../assets/projects/meu-controle/analises.png
+    caption: "Analytics by month, category, store and person, separating household from personal spending."
+  - src: ../../../assets/projects/meu-controle/lista.png
+    caption: "Household shopping list with personal items, suggestions based on consumption pace, and a printable PDF."
+  - src: ../../../assets/projects/meu-controle/assinaturas.png
+    caption: "Monthly subscriptions create an entry on the billing day, confirmed with one tap."
+  - src: ../../../assets/projects/meu-controle/celular.png
+    caption: "Runs on a home PC and is reached over the local network, phones included."
+tags: [Laravel, Vue, TypeScript, Inertia, Tailwind, MySQL, Claude API, Whisper]
 ---
 
 ## The project
 
-A personal finance app focused on detailed tracking of everyday purchases and expenses.
+Meu Controle ("My Control") replaced two spreadsheets: one with household purchases split
+between two people, and another with personal spending. Now everything lives in one place,
+without either person seeing the other's personal expenses. It runs on a home computer and
+is used over the local network, from a PC or a phone. The screenshots use made-up data.
 
-Unlike tools that only work with monthly totals and generic categories, the idea is to record each purchase individually, with details such as product description, store, date, amount, category and payment method.
-
-The goal is a detailed financial history that lets you look up past purchases, compare prices, spot spending patterns and follow how your expenses change over time.
-
-Planned features include:
-
-- Recording individual products and purchases.
-- Registering stores and places of purchase.
-- Expense history with filters by period, category and store.
-- Organizing purchases into lists and categories.
-- A dashboard with charts and financial indicators.
-- Comparing product prices across different stores.
-- Monthly reports and spending tracking.
-
-**My role:** solo development, from concept to implementation.
-
-**Duration / context:** personal project, built to explore data management applications and financial data visualization.
+- Purchases with items, discounts, installments and interest; each item is Split (50/50) or belongs to one person
+- Balance between the two people with a settle-up line, transfers and refunds
+- Per-item privacy: personal expenses are visible only to their owner
+- Receipts from a photo and purchases by voice, reviewed before they are saved
+- Products matched by the name printed on the receipt, learning alternative names
+- Analytics: spending by month, category, store and person; price history and store comparison; consumption pace; upcoming installments
+- Shopping list with suggestions based on consumption pace, automatic check-off when a purchase is logged, and an A4 PDF
+- Monthly subscriptions, change history and automatic daily backups
 
 ## Technical challenges
 
-- Designing a data structure that records purchases and each of their items individually.
-- Building efficient queries and filters for large transaction histories.
-- Organizing financial data into useful indicators and visualizations.
-- Keeping records and financial calculations consistent.
+- **Reading receipts without typing:** the NFC-e QR code (Brazilian electronic receipt) is
+  read from the photo (zbar) and the tax authority's public page is fetched and parsed. If the
+  QR code is unreadable, the receipt is from another state or a captcha shows up, the photo goes
+  to the Claude API. Captchas are never bypassed.
+- **Purchases by voice:** transcription runs locally with faster-whisper in a queue, and the
+  text goes to Claude to be turned into items. The cost of every API call is recorded.
+- **Splitting and privacy:** the balance accounts for split items, one person's items paid by
+  the other, installments, prorated interest, transfers and refunds. Queries filter what each
+  person can see item by item, analytics included.
+- **Migrating the past:** a command imports the old spreadsheets, with a dry-run mode, and
+  creates review items for whatever doesn't match (duplicates, incomplete rows, conflicting products).
+- **Running at home:** one script starts MySQL, the server and the queue, makes a daily backup
+  before starting (keeping the 30 most recent) and shows the `.local` address and IP for phones.
 
-## Outcome
+## Stack
 
-Project in the planning stage. The aim is a finance tool that goes beyond logging expenses, offering detailed insight into spending habits.
-
-## What I learned
-
-1. Relational data modeling and the relationships between purchases, products and stores.
-2. Building dashboards and visualizing financial data.
-3. Developing filtering systems, reports and complex queries.
+Laravel 13 · Inertia · Vue 3 + TypeScript · Tailwind · MySQL 8 · Claude API · faster-whisper · zbar,
+with automated tests (PHPUnit) that mock the tax authority, Claude, Whisper and zbar.
