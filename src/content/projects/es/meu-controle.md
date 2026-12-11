@@ -18,6 +18,8 @@ gallery:
   - src: ../../../assets/projects/meu-controle/celular.png
     caption: "Funciona en una PC de casa y se usa por la red local, también desde el celular."
 tags: [Laravel, Vue, TypeScript, Inertia, Tailwind, MySQL, Claude API, Whisper]
+links:
+  - { label: "Código", url: "https://github.com/Fabio-Fernando-Dev/meu-controle" }
 ---
 
 ## El proyecto

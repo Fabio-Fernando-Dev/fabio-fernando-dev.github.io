@@ -18,8 +18,8 @@ gallery:
   - src: ../../../assets/projects/meu-controle/celular.png
     caption: "Roda num PC de casa e é acessado pela rede local, inclusive pelo celular."
 tags: [Laravel, Vue, TypeScript, Inertia, Tailwind, MySQL, Claude API, Whisper]
-# links:
-#   - { label: "Código", url: "https://github.com/Fabio-Fernando-Dev/meu-controle" }   # TODO: descomente se o repositório for público
+links:
+  - { label: "Código", url: "https://github.com/Fabio-Fernando-Dev/meu-controle" }
 type: web
 featured: small   # destaque na home: small | medium | large (apague a linha para não destacar)
 order: 4
