@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, ui, type Lang } from '../../i18n/ui';
+import { site, githubUrl } from '../../site.config';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects, featuredProjects } from '../../projects';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const projects = featuredProjects(await getProjects(lang));
+---
+
+<Base lang={lang}>
+  <section class="hero">
+    <p class="role">{t.role}</p>
+    <h1>{site.name}</h1>
+    <p class="tagline">{t.tagline}</p>
+    <div class="buttons">
+      <a class="btn primary" href={githubUrl} target="_blank" rel="noopener">{t.ctaGithub}</a>
+      <a class="btn" href="#contact">{t.ctaContact}</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>{t.nav.about}</h2>
+    <div class="about">
+      {site.photo && <img src={site.photo} alt={site.name} width="160" height="160" />}
+      <p>{t.about}</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>{t.nav.skills}</h2>
+    <div class="skill-groups">
+      {Object.entries(site.skills).map(([group, items]) => (
+        <div class="card skill-group">
+          <h3>{t.skillGroups[group] ?? group}</h3>
+          <ul>
+            {items.map(([name, icon]) => (
+              <li>
+                <span class="skill-icon" style={icon ? `--icon: url(${icon.startsWith('/') ? icon : `https://cdn.simpleicons.org/${icon}`})` : 'visibility: hidden'} aria-hidden="true" />
+                {typeof name === 'string' ? name : name[lang]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>{t.nav.projects}</h2>
+    <div class="projects featured-grid">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} size={p.data.featured!} showType />)}
+    </div>
+    <p class="see-all"><a class="btn" href={`/${lang}/projects/`}>{t.seeAll} →</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>{t.nav.contact}</h2>
+    <p>{t.contactText}</p>
+    <div class="contact-links">
+      {site.contact.map((c) => <a class="btn" href={c.url} target="_blank" rel="noopener">{c.label}</a>)}
+    </div>
+  </section>
+</Base>
